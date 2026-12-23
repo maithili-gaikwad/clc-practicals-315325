@@ -1,0 +1,15 @@
+[Unit]
+Description=Personal Cloud Storage Server
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/personal-cloud
+Environment=PORT=8085
+ExecStart=/usr/bin/python3 /home/pi/personal-cloud/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

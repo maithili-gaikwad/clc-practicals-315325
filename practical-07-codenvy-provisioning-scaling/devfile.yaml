@@ -1,0 +1,18 @@
+schemaVersion: 2.2.0
+metadata:
+  name: codenvy-web-scaling-workspace
+components:
+  - name: python-runtime
+    container:
+      image: python:3.12-slim
+      memoryLimit: 2Gi
+      endpoints:
+        - name: web-preview
+          targetPort: 8080
+          exposure: public
+commands:
+  - id: run-autoscaler
+    exec:
+      component: python-runtime
+      commandLine: python auto_scaler.py
+      workingDir: ${PROJECT_SOURCE}

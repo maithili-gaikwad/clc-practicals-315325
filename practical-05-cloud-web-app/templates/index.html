@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Task Board</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Cloud Task Board</h1>
+      <p>Hosted Web Application on Google Cloud Platform</p>
+    </header>
+    <form id="taskForm" class="task-form">
+      <input type="text" id="taskInput" placeholder="Enter a new cloud task..." required>
+      <button type="submit">Add Task</button>
+    </form>
+    <ul id="taskList" class="task-list"></ul>
+  </main>
+  <script>
+    async function loadTasks() {
+      const res = await fetch("/api/tasks");
+      const data = await res.json();
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+      data.tasks.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${item.title}</span><span class="badge">${item.status}</span>`;
+        list.appendChild(li);
+      });
+    }
+    document.getElementById("taskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      await fetch("/api/tasks", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({title: input.value})
+      });
+      input.value = "";
+      loadTasks();
+    });
+    loadTasks();
+  </script>
+</body>
+</html>

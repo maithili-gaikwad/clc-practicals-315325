@@ -1,0 +1,9 @@
+{
+  "identity:create_user": ["admin"],
+  "identity:delete_user": ["admin"],
+  "compute:create_instance": ["admin", "member"],
+  "compute:delete_instance": ["admin"],
+  "storage:upload_object": ["admin", "member"],
+  "storage:read_object": ["admin", "member", "reader"],
+  "audit:view_logs": ["admin", "reader"]
+}

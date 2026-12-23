@@ -1,0 +1,36 @@
+body common control
+{
+    bundlesequence => { "cloud_server_security" };
+    inputs => { "$(sys.libdir)/stdlib.cf" };
+}
+
+bundle agent cloud_server_security
+{
+  vars:
+    "sshd_settings[PermitRootLogin]"        string => "no";
+    "sshd_settings[PasswordAuthentication]" string => "no";
+    "sshd_settings[MaxAuthTries]"           string => "3";
+    "sshd_settings[X11Forwarding]"          string => "no";
+
+  files:
+    "/etc/ssh/sshd_config"
+      perms     => mog("0600", "root", "root"),
+      edit_line => set_line_based("cloud_server_security.sshd_settings", " "),
+      classes   => if_repaired("restart_sshd");
+
+    "/etc/shadow"
+      perms => mog("0600", "root", "root");
+
+  commands:
+    restart_sshd::
+      "/bin/systemctl reload sshd";
+
+    "/usr/sbin/ufw default deny incoming"
+      contain => in_shell;
+    "/usr/sbin/ufw allow 22/tcp"
+      contain => in_shell;
+    "/usr/sbin/ufw allow 443/tcp"
+      contain => in_shell;
+    "/usr/sbin/ufw --force enable"
+      contain => in_shell;
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.db
+~$*.xlsx
+.DS_Store
+Thumbs.db
+practical-01-justcloud-storage/local_sync_folder/
+practical-01-justcloud-storage/cloud_vault/
+practical-01-justcloud-storage/restored_files/
+practical-03-vmware-virtual-machine/vmware_datastore/
+practical-04-openstack-storage/openstack_storage_data/
+practical-06-hdfs-filesystem/hdfs_cluster/
+practical-09-cfengine-security/sample_sshd_config.conf
+microproject-personal-cloud/cloud_data/

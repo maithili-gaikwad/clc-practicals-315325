@@ -1,0 +1,55 @@
+- name: Harden Cloud Linux Server
+  hosts: cloud_servers
+  become: true
+  vars:
+    allowed_ports:
+      - "22"
+      - "80"
+      - "443"
+  tasks:
+    - name: Disable SSH root login
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PermitRootLogin"
+        line: "PermitRootLogin no"
+      notify: Reload SSH
+
+    - name: Disable SSH password authentication
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?PasswordAuthentication"
+        line: "PasswordAuthentication no"
+      notify: Reload SSH
+
+    - name: Restrict SSH max authentication attempts
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?MaxAuthTries"
+        line: "MaxAuthTries 3"
+      notify: Reload SSH
+
+    - name: Enforce permissions on sshd_config
+      file:
+        path: /etc/ssh/sshd_config
+        owner: root
+        group: root
+        mode: "0600"
+
+    - name: Configure firewall rules
+      ufw:
+        rule: allow
+        port: "{{ item }}"
+        proto: tcp
+      loop: "{{ allowed_ports }}"
+
+    - name: Enable firewall with default deny incoming
+      ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+  handlers:
+    - name: Reload SSH
+      service:
+        name: sshd
+        state: reloaded

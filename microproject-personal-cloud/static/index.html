@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Cloud Storage Server</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">Personal Cloud Node</div>
+    <div id="userBar" class="user-bar hidden">
+      <span id="welcomeUser"></span>
+      <button id="logoutBtn" class="btn-secondary">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="authSection" class="card auth-card">
+      <h2>Sign In or Create Account</h2>
+      <p class="subtitle">Private cloud file storage with versioning, quotas, and secure sharing</p>
+      <div class="form-group">
+        <label for="usernameInput">Username</label>
+        <input id="usernameInput" type="text" placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" placeholder="Enter password">
+      </div>
+      <div class="btn-row">
+        <button id="loginBtn" class="btn-primary">Login</button>
+        <button id="registerBtn" class="btn-secondary">Register</button>
+      </div>
+      <p id="authMessage" class="status-msg"></p>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-label">Storage Used</div>
+          <div id="storageUsed" class="stat-value">0 KB</div>
+          <div class="progress-track"><div id="quotaFill" class="progress-fill"></div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Files Stored</div>
+          <div id="fileCount" class="stat-value">0</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Cloud Node Status</div>
+          <div id="nodeStatus" class="stat-value online">Online</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Upload File to Personal Cloud</h3>
+        <form id="uploadForm" class="upload-row">
+          <input id="folderInput" type="text" value="documents" placeholder="Folder name">
+          <input id="fileInput" type="file" required>
+          <button type="submit" class="btn-primary">Upload</button>
+        </form>
+        <p id="uploadMsg" class="status-msg"></p>
+      </div>
+
+      <div class="card">
+        <h3>Stored Files</h3>
+        <table class="file-table">
+          <thead>
+            <tr>
+              <th>Folder</th>
+              <th>Filename</th>
+              <th>Version</th>
+              <th>Size</th>
+              <th>SHA-256</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="filesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Recent Activity Audit Log</h3>
+        <ul id="auditList" class="audit-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "account_email": "student@example.com",
+  "provider": "JustCloud",
+  "source_dir": "local_sync_folder",
+  "vault_dir": "cloud_vault",
+  "sync_interval_minutes": 15,
+  "keep_versions": 5,
+  "excluded_extensions": [".tmp", ".log", ".bak"]
+}
